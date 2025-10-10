@@ -1,21 +1,11 @@
 const { Router } = require('express');
+const db = require("../db/queries");
 
 const indexRouter = Router();
 
-const messages = [
-  {
-    text: "Hi there!",
-    user: "Amando",
-    added: new Date()
-  },
-  {
-    text: "Hello World!",
-    user: "Charles",
-    added: new Date()
-  }
-];
-
-indexRouter.get("/", (req, res) => {
+indexRouter.get("/", async (req, res) => {
+  const messages = await db.getAllMessages();
+  console.log(messages);
   res.render("template", {messages: messages});
 })
 
@@ -23,8 +13,12 @@ indexRouter.get("/new", (req, res) => {
   res.render("form");
 })
 
-indexRouter.post("/new", (req, res) => {
-  messages.push({text: req.body.messageText, user: req.body.authorText, added: new Date() });
-  res.redirect("/")
+indexRouter.post("/new", async (req, res) => {
+  //messages.push({text: req.body.messageText, user: req.body.authorText, added: new Date() });
+  const { user, message } = req.body;
+  console.log(user);
+  console.log(message);
+  await db.insertMessage(message, user);
+  res.redirect("/");
 })
 module.exports = indexRouter;
