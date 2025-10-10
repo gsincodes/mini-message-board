@@ -5,8 +5,9 @@ const indexRouter = Router();
 
 indexRouter.get("/", async (req, res) => {
   const messages = await db.getAllMessages();
+  const fullUrl = `${req.protocol}://${req.get('host')}${req.originalUrl}`;
   console.log(messages);
-  res.render("template", {messages: messages});
+  res.render("template", {messages: messages, fullUrl: fullUrl});
 })
 
 indexRouter.get("/new", (req, res) => {
